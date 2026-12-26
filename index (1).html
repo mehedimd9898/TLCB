@@ -1,0 +1,470 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#edf3f1">
+<title>Free AI Plan</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --green:#0f7a62;
+  --dark:#12231f;
+  --muted:#50615d;
+}
+
+body{
+  font-family:system-ui,-apple-system,Roboto,sans-serif;
+  background:#edf3f1;
+  color:var(--dark);
+  min-height:100vh;
+  padding:28px 16px;
+  overflow-x:hidden;
+}
+
+body:before,body:after{
+  content:"";
+  position:fixed;
+  width:300px;height:300px;
+  border-radius:50%;
+  filter:blur(85px);
+  opacity:.35;
+  z-index:-1;
+  pointer-events:none;
+  animation:float 9s ease-in-out infinite alternate;
+}
+body:before{background:#54c9a4;top:-100px;left:-100px}
+body:after{background:#8c9cff;bottom:-100px;right:-100px;animation-delay:-4s}
+
+@keyframes float{
+  from{transform:translate(0,0) scale(1)}
+  to{transform:translate(65px,45px) scale(1.2)}
+}
+
+main{max-width:430px;margin:auto;animation:pageIn .8s ease both}
+
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* FULL SCREEN LOADER */
+#pageLoader{
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  display:grid;
+  place-items:center;
+  background:rgba(8,20,17,.91);
+  backdrop-filter:blur(25px);
+  -webkit-backdrop-filter:blur(25px);
+  transition:opacity .55s,visibility .55s;
+}
+#pageLoader.hide{opacity:0;visibility:hidden;pointer-events:none}
+
+.loader-content{text-align:center;color:white}
+.loader-ring{
+  width:82px;height:82px;
+  border:3px solid #ffffff20;
+  border-top-color:#65e5b8;
+  border-right-color:#8e9bff;
+  border-radius:50%;
+  margin:0 auto 24px;
+  animation:spin .9s linear infinite;
+  box-shadow:0 0 35px #40d6a344;
+}
+.loader-logo{
+  position:absolute;
+  width:82px;
+  text-align:center;
+  top:calc(50% - 62px);
+  font-weight:900;
+  font-size:19px;
+}
+.loader-content h3{font-size:17px;margin-bottom:8px}
+.loader-content p{font-size:13px;color:#b8c9c3}
+.loader-progress{
+  height:4px;width:180px;
+  background:#ffffff20;
+  border-radius:20px;
+  overflow:hidden;
+  margin:22px auto 0;
+}
+.loader-progress span{
+  display:block;height:100%;width:40%;
+  background:linear-gradient(90deg,#65e5b8,#8e9bff);
+  border-radius:20px;
+  animation:progress 1.3s ease-in-out infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes progress{from{transform:translateX(-110%)}to{transform:translateX(360%)}}
+
+/* CARD */
+.card{
+  position:relative;
+  overflow:hidden;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-radius:28px;
+  padding:24px;
+  border:1.5px solid rgba(18,35,31,.16);
+  box-shadow:0 18px 55px #12231f16,8px 8px 0 #12231f;
+  margin-right:8px;
+  animation:cardIn .8s .1s both;
+}
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(20px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.card:before{
+  content:"";
+  position:absolute;
+  top:0;left:-120%;
+  width:60%;height:100%;
+  background:linear-gradient(100deg,transparent,#ffffff55,transparent);
+  transform:skewX(-20deg);
+  animation:shine 7s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes shine{
+  0%,65%{left:-120%}
+  100%{left:160%}
+}
+
+h1{font-size:38px;line-height:1.1;letter-spacing:-1.5px}
+h1 em{
+  display:block;color:var(--green);
+  font-family:Georgia,serif;
+}
+p{line-height:1.6;color:var(--muted);margin-top:14px}
+
+.who{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:22px;
+  animation:fadeIn .8s .2s both;
+}
+.who small{display:block;font-weight:400;color:var(--muted)}
+.pill{
+  margin-left:auto;
+  border:1.5px solid var(--green);
+  color:var(--green);
+  border-radius:30px;padding:7px 14px;
+  font:700 13px monospace;
+  background:#0f7a620a;
+}
+
+.av{
+  width:56px;height:56px;
+  border-radius:50%;
+  border:2px solid var(--dark);
+  background:#0f7a62;
+  color:white;
+  display:grid;place-items:center;
+  font-size:24px;font-weight:700;flex:none;
+  background-size:cover;background-position:center;
+  animation:avatarFloat 4s ease-in-out infinite;
+}
+/* Keep your original .av background-image Base64 rule here. */
+
+@keyframes avatarFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-5px)}
+}
+
+.tabs{
+  display:flex;
+  background:#e8eeec;
+  border-radius:40px;
+  padding:5px;margin:20px 0 4px;
+}
+.tabs span{
+  flex:1;text-align:center;padding:12px;
+  border-radius:40px;font-weight:700;
+  color:#7d8c88;font-size:14px;
+  transition:all .35s ease;
+}
+.tabs span.on{
+  background:var(--dark);color:white;
+  box-shadow:0 4px 12px #12231f30;
+}
+.tabs span.done:before{content:"? ";color:#e07a57}
+
+.field{
+  display:flex;gap:6px;
+  border:1.5px solid #cbd8d4;
+  border-radius:16px;padding:6px;
+  margin-top:16px;
+  background:white;
+  transition:border .25s,box-shadow .25s;
+}
+.field:focus-within{
+  border-color:var(--green);
+  box-shadow:0 0 0 4px #0f7a6218;
+}
+input{
+  flex:1;min-width:0;border:0;outline:0;
+  font-size:15px;padding:8px;
+  background:transparent;
+}
+
+.btn{
+  display:block;width:100%;
+  padding:15px;border-radius:40px;
+  border:1.5px solid var(--dark);
+  background:white;color:var(--dark);
+  font-family:inherit;font-size:16px;
+  font-weight:700;text-align:center;
+  text-decoration:none;margin-top:14px;
+  cursor:pointer;
+  transition:transform .2s,box-shadow .2s,background .25s;
+  position:relative;overflow:hidden;
+}
+.btn:not(:disabled):not(.locked):hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 18px #12231f20;
+}
+.btn:not(:disabled):not(.locked):active{transform:scale(.97)}
+.solid{background:var(--green);border-color:var(--green);color:white}
+.btn:disabled,.locked{opacity:.4;cursor:not-allowed}
+.field .btn{width:auto;margin:0;padding:10px 20px}
+
+.msg{color:#b3261e;font-size:14px;margin-top:10px}
+[hidden]{display:none!important}
+
+.task:before{content:"¨J";margin-right:10px}
+
+#gift{
+  background:linear-gradient(120deg,#e8997a,#cf6a4a,#e8997a);
+  background-size:200% 200%;
+  border-color:#a94f33;padding:19px;
+  color:white;
+}
+#gpt{
+  background:linear-gradient(120deg,#069668,#087c67);
+  border-color:#069668;
+  border-radius:18px;padding:19px;
+  color:white;
+}
+#gift:not(.locked),#gpt:not(.locked){
+  animation:unlock .6s ease both,gradientMove 5s ease infinite;
+}
+@keyframes unlock{
+  from{opacity:0;transform:translateY(15px) scale(.95)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes gradientMove{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+
+.terms{text-align:center;font-size:13px;margin-top:18px}
+
+.note{
+  display:flex;gap:14px;align-items:flex-start;
+  margin-top:30px;animation:fadeIn 1s .5s both;
+}
+.note .av{width:72px;height:72px}
+.note p{margin-top:4px;font-size:14px}
+
+@keyframes fadeIn{
+  from{opacity:0}to{opacity:1}
+}
+
+.step-enter{animation:stepEnter .5s ease both}
+@keyframes stepEnter{
+  from{opacity:0;transform:translateX(18px)}
+  to{opacity:1;transform:translateX(0)}
+}
+
+@media(max-width:380px){
+  h1{font-size:33px}
+  .card{padding:19px}
+  .pill{font-size:11px;padding:6px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Initial page loading screen -->
+<div id="pageLoader">
+  <div class="loader-content">
+    <div class="loader-ring"></div>
+    <div class="loader-logo">AI</div>
+    <h3>Preparing your experience</h3>
+    <p>Please wait a moment...</p>
+    <div class="loader-progress"><span></span></div>
+  </div>
+</div>
+
+<main>
+  <div class="who">
+    <span class="av" role="img" aria-label="Mehedi">M</span>
+    <b>Mehedi<small>@Mehedi_ng</small></b>
+    <span class="pill">free AI plan</span>
+  </div>
+
+  <div class="card">
+    <h1>Get the <em>(free AI plan)</em></h1>
+
+    <p id="intro">
+      6 months of Claude Ultra for <b>eligible open-source developers</b>.
+      Paste the link to my X post to get the application link.
+      You apply on Anthropic's page and approval is not guaranteed.
+      The ChatGPT Plus free month is shown only to some accounts
+      that are not on Plus yet. Check the price and cancel terms
+      before you accept.
+    </p>
+
+    <div class="tabs">
+      <span class="on" id="t1">1. Post link</span>
+      <span id="t2">2. Unlock</span>
+    </div>
+
+    <section id="s1">
+      <p>On my X post, tap <b>Share</b>, then <b>Copy link</b>, and paste it here.</p>
+
+      <div class="field">
+        <input type="url" id="link" placeholder="Paste the post link" aria-label="Post link">
+        <button class="btn solid" id="paste">Paste</button>
+      </div>
+
+      <div class="msg" id="msg" role="alert"></div>
+      <button class="btn solid" id="next" disabled>Continue</button>
+    </section>
+
+    <section id="s2" hidden>
+      <p>Tap the button, follow me on X, then come back.</p>
+
+      <a class="btn task" id="follow" target="_blank" rel="noopener">Follow @Mehedi_ng</a>
+
+      <a class="btn solid locked" id="gift" target="_blank" rel="noopener" aria-disabled="true">
+        Claude Ultra ¡ª 6 months free
+      </a>
+
+      <a class="btn solid locked" id="gpt" target="_blank" rel="noopener" aria-disabled="true">
+        Open ChatGPT ¡ª check 1 month Plus offer
+      </a>
+
+      <p class="terms">
+        Claude Ultra is from Anthropic's <b>open source program</b>:
+        you apply on their page, only eligible developers qualify,
+        and approval is not guaranteed. The ChatGPT Plus free month
+        is shown only to some accounts that are not on Plus yet.
+        Check the price and cancel terms before you accept.
+      </p>
+    </section>
+  </div>
+
+  <div class="note">
+    <span class="av" role="img" aria-label="Mehedi">M</span>
+    <div>
+      <b>This runs on trust.</b>
+      <p>This page can't check who follows, so please follow before you continue.</p>
+    </div>
+  </div>
+</main>
+
+<script>
+const CONFIG = {
+  followUrl: "https://x.com/Mehedi_ng",
+  giftUrl: "https://claude.com/contact-sales/claude-for-oss",
+  gptUrl: "https://chatgpt.com/auth/login?next=%2F"
+};
+
+const $ = id => document.getElementById(id);
+
+$("follow").href = CONFIG.followUrl;
+
+function linkOk(){
+  return /^https:\/\/(www\.)?(x|twitter)\.com\/(Mehedi_ng|i)\/status\/2132709175180529861(?!\d)/i
+    .test($("link").value.trim());
+}
+
+function check(){
+  $("next").disabled = !linkOk();
+  $("msg").textContent =
+    $("link").value && !linkOk()
+      ? "That isn't a link to my X post."
+      : "";
+}
+
+$("link").addEventListener("input",check);
+
+$("paste").addEventListener("click",async()=>{
+  try{
+    $("link").value = await navigator.clipboard.readText();
+    check();
+  }catch{
+    $("link").focus();
+    $("msg").textContent = "Press and hold the box to paste.";
+  }
+});
+
+// Initial loading screen
+window.addEventListener("load",()=>{
+  setTimeout(()=>{
+    $("pageLoader").classList.add("hide");
+  },900);
+});
+
+// Continue with a transition loader
+$("next").addEventListener("click",()=>{
+  if(!linkOk()) return;
+
+  $("pageLoader").classList.remove("hide");
+  $("pageLoader").querySelector("h3").textContent = "Preparing your links";
+  $("pageLoader").querySelector("p").textContent = "Almost there...";
+
+  setTimeout(()=>{
+    $("s1").hidden = true;
+    $("s2").hidden = false;
+
+    $("s2").classList.add("step-enter");
+    $("t1").className = "done";
+    $("t2").className = "on";
+
+    $("pageLoader").classList.add("hide");
+  },750);
+});
+
+// Unlock after opening the follow link
+let followOpened = false;
+
+$("follow").addEventListener("click",()=>{
+  if(followOpened) return;
+
+  followOpened = true;
+  $("follow").textContent = "? Follow page opened";
+
+  $("gift").href = CONFIG.giftUrl;
+  $("gpt").href = CONFIG.gptUrl;
+
+  $("gift").classList.remove("locked");
+  $("gpt").classList.remove("locked");
+
+  $("gift").removeAttribute("aria-disabled");
+  $("gpt").removeAttribute("aria-disabled");
+
+  $("t2").classList.add("done");
+
+  $("intro").textContent = "Links unlocked. Both offers are available below.";
+
+  $("gift").classList.add("step-enter");
+  $("gpt").classList.add("step-enter");
+});
+</script>
+
+</body>
+</html>
